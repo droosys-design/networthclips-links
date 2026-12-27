@@ -46,9 +46,12 @@ ul{list-style:none;margin:0 auto;padding:8px 12px 32px;max-width:760px;display:g
 @media (min-width:640px){ul{gap:16px;padding:12px 20px 40px}.c{padding:12px;gap:10px}.c h2{font-size:15px}.c p{display:block}.c .buy{min-height:46px}}
 footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-size:12px;text-align:center}
 '''
-li = ''.join(f'''<li class="c"><a class="pic" href="{url(x['asin'])}" {REL} tabindex="-1" aria-hidden="true"><img src="/img/{x['slug']}.webp" alt="" loading="lazy"></a><h2>{E(x['link_title_30'])}</h2><p>{E(x['line'])}</p><a class="buy" href="{url(x['asin'])}" {REL} aria-label="Buy {E(x['link_title_30'])} on Amazon">Buy on Amazon</a></li>''' for x in P)
+li = ''.join(f'''<li class="c" data-d="{x['date']}"><a class="pic" href="{url(x['asin'])}" {REL} tabindex="-1" aria-hidden="true"><img src="/img/{x['slug']}.webp" alt="" loading="lazy"></a><h2>{E(x['link_title_30'])}</h2><p>{E(x['line'])}</p><a class="buy" href="{url(x['asin'])}" {REL} aria-label="Buy {E(x['link_title_30'])} on Amazon">Buy on Amazon</a></li>''' for x in P)
+# The Instagram profile links to this page, so the product in today's ad always comes first (same 06:00 CT switch as /now)
+first = '''const q=new URLSearchParams(location.search).get('at'),t=q?Date.parse(q+'T18:00:00Z'):Date.now(),u=document.querySelector('ul');
+let c=u.children[0];for(const l of u.children)if(Date.parse(l.dataset.d+'T12:00:00Z')<=t)c=l;u.prepend(c);'''
 FOOT = AD.replace('#ad · ', '').replace('Product image is an AI render', 'Product images are AI renders').replace('photo.', 'photos.')
-open(f'{R}/public/index.html', 'w').write((HEAD % ('Net Worth Clips · Gear from our videos', css)).replace('<head>', '<head><link rel="icon" href="/img/logo.webp">') + f'<header><img src="/img/logo.webp" alt="Net Worth Clips"><h1>GEAR FROM OUR VIDEOS</h1><p>Tap a product to open it on Amazon.</p></header><ul>{li}</ul><footer>{FOOT}</footer></body></html>\n')
+open(f'{R}/public/index.html', 'w').write((HEAD % ('Net Worth Clips · Gear from our videos', css)).replace('<head>', '<head><link rel="icon" href="/img/logo.webp">') + f'<header><img src="/img/logo.webp" alt="Net Worth Clips"><h1>GEAR FROM OUR VIDEOS</h1><p>Tap a product to open it on Amazon.</p></header><ul>{li}</ul><footer>{FOOT}</footer><script>{first}</script></body></html>\n')
 # today's product
 css = '''main{max-width:480px;margin:0 auto;padding:20px 20px 40px;display:grid;gap:18px}
 #im{height:min(38vh,300px);width:auto;max-width:86%;object-fit:contain;justify-self:center;display:block}

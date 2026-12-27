@@ -33,7 +33,7 @@ BTN = 'Buy on Amazon <span aria-hidden="true">→</span>'
 REL = 'rel="sponsored nofollow noopener"'
 # all products (DROOSY 2026-12-26: 3 in a row, smaller images, logo, all-caps title, no disclosure line at the top; the statement stays in the footer because Amazon wants it on the site)
 css = '''header{text-align:center;padding:32px 16px 20px}
-header img{width:92px;height:92px;display:block;margin:0 auto 16px}
+header img{width:clamp(150px,42vw,200px);height:auto;aspect-ratio:1/1;display:block;margin:0 auto 18px}
 header h1{margin:0;font-weight:900;font-size:clamp(22px,6vw,34px);letter-spacing:.06em;line-height:1.1}
 header p{margin:8px 0 0;color:var(--mut);font-size:14px}
 ul{list-style:none;margin:0 auto;padding:8px 12px 32px;max-width:760px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -51,7 +51,7 @@ li = ''.join(f'''<li class="c" data-d="{x['date']}"><a class="pic" href="{url(x[
 first = '''const q=new URLSearchParams(location.search).get('at'),t=q?Date.parse(q+'T18:00:00Z'):Date.now(),u=document.querySelector('ul');
 let c=u.children[0];for(const l of u.children)if(Date.parse(l.dataset.d+'T12:00:00Z')<=t)c=l;u.prepend(c);'''
 FOOT = AD.replace('#ad · ', '').replace('Product image is an AI render', 'Product images are AI renders').replace('photo.', 'photos.')
-open(f'{R}/public/index.html', 'w').write((HEAD % ('Net Worth Clips · Gear from our videos', css)).replace('<head>', '<head><link rel="icon" href="/img/logo.webp">') + f'<header><img src="/img/logo.webp" alt="Net Worth Clips"><h1>GEAR FROM OUR VIDEOS</h1><p>Tap a product to open it on Amazon.</p></header><ul>{li}</ul><footer>{FOOT}</footer><script>{first}</script></body></html>\n')
+open(f'{R}/public/index.html', 'w').write((HEAD % ('Net Worth Clips · Gear from our videos', css)).replace('<head>', '<head><link rel="icon" href="/img/logo.svg">') + f'<header><img src="/img/logo.svg" alt="Net Worth Clips"><h1>GEAR FROM OUR VIDEOS</h1><p>Tap a product to open it on Amazon.</p></header><ul>{li}</ul><footer>{FOOT}</footer><script>{first}</script></body></html>\n')
 # today's product
 css = '''main{max-width:480px;margin:0 auto;padding:20px 20px 40px;display:grid;gap:18px}
 #im{height:min(38vh,300px);width:auto;max-width:86%;object-fit:contain;justify-self:center;display:block}

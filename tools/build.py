@@ -31,17 +31,24 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 AD = '#ad · As an Amazon Associate we earn from qualifying purchases. Product image is an AI render made from the maker\'s photo.'
 BTN = 'Buy on Amazon <span aria-hidden="true">→</span>'
 REL = 'rel="sponsored nofollow noopener"'
-# all products
-css = '''header{max-width:560px;margin:0 auto;padding:28px 20px 8px}
-header h1{font-size:34px;line-height:1.05;font-weight:900;margin:0 0 10px;letter-spacing:-.02em}
-ul{list-style:none;max-width:560px;margin:0 auto;padding:12px 20px 48px;display:grid;gap:14px}
-.p{border-top:1px solid var(--line);padding:18px 0 4px;display:grid;gap:14px}
-.p img{height:220px;width:auto;max-width:80%;object-fit:contain;justify-self:center;display:block}
-.p h2{font-size:18px;font-weight:700;margin:0;line-height:1.35;overflow-wrap:anywhere}
-.p .t p{margin:6px 0 0;color:var(--mut);font-size:15px}
+# all products (DROOSY 2026-12-26: 3 in a row, smaller images, logo, all-caps title, no disclosure line at the top; the statement stays in the footer because Amazon wants it on the site)
+css = '''header{text-align:center;padding:32px 16px 20px}
+header img{width:92px;height:92px;display:block;margin:0 auto 16px}
+header h1{margin:0;font-weight:900;font-size:clamp(22px,6vw,34px);letter-spacing:.06em;line-height:1.1}
+header p{margin:8px 0 0;color:var(--mut);font-size:14px}
+ul{list-style:none;margin:0 auto;padding:8px 12px 32px;max-width:760px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.c{background:#12161D;border:1px solid #1C222C;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px}
+.pic{display:block;background:#0F1217;border-radius:10px;aspect-ratio:1/1;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.c h2{margin:0;font-size:13px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c p{display:none;margin:0;color:var(--mut);font-size:13px}
+.c .buy{margin-top:auto;min-height:40px;padding:0 4px;border-radius:10px;font-weight:800;font-size:clamp(11px,2.9vw,14px);white-space:nowrap}
+@media (min-width:640px){ul{gap:16px;padding:12px 20px 40px}.c{padding:12px;gap:10px}.c h2{font-size:15px}.c p{display:block}.c .buy{min-height:46px}}
+footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-size:12px;text-align:center}
 '''
-li = ''.join(f'''<li class="p"><img src="/img/{x['slug']}.webp" alt="{E(x['link_title_30'])} (AI render)" loading="lazy"><div class="t"><h2>{E(x['title'])}</h2><p>{E(x['line'])}</p></div><a class="buy" href="{url(x['asin'])}" {REL}>{BTN}</a></li>''' for x in P)
-open(f'{R}/public/index.html', 'w').write(HEAD % ('Net Worth Clips desk gear', css) + f'<header><h1>Gear from our videos</h1><p class="ad">{AD.replace("Product image is an AI render", "Product images are AI renders").replace("photo.", "photos.")}</p></header><ul>{li}</ul></body></html>\n')
+li = ''.join(f'''<li class="c"><a class="pic" href="{url(x['asin'])}" {REL} tabindex="-1" aria-hidden="true"><img src="/img/{x['slug']}.webp" alt="" loading="lazy"></a><h2>{E(x['link_title_30'])}</h2><p>{E(x['line'])}</p><a class="buy" href="{url(x['asin'])}" {REL} aria-label="Buy {E(x['link_title_30'])} on Amazon">Buy on Amazon</a></li>''' for x in P)
+FOOT = AD.replace('#ad · ', '').replace('Product image is an AI render', 'Product images are AI renders').replace('photo.', 'photos.')
+open(f'{R}/public/index.html', 'w').write((HEAD % ('Net Worth Clips · Gear from our videos', css)).replace('<head>', '<head><link rel="icon" href="/img/logo.webp">') + f'<header><img src="/img/logo.webp" alt="Net Worth Clips"><h1>GEAR FROM OUR VIDEOS</h1><p>Tap a product to open it on Amazon.</p></header><ul>{li}</ul><footer>{FOOT}</footer></body></html>\n')
 # today's product
 css = '''main{max-width:480px;margin:0 auto;padding:20px 20px 40px;display:grid;gap:18px}
 #im{height:min(38vh,300px);width:auto;max-width:86%;object-fit:contain;justify-self:center;display:block}

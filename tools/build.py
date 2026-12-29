@@ -7,6 +7,7 @@ Add an ad: put its cut-out in public/img/<slug>.webp, add its row, run this, com
 import json, html, os, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAG = 'networthclips-20'
+SHOP = 'https://networth-clips-hq-shop.fourthwall.com/'  # our own merch shop (Fourthwall), opened 2026-12-28; not an Amazon link
 P = sorted(json.load(open(f'{R}/products.json')), key=lambda x: x['date'])
 assert len({x['date'] for x in P}) == len(P), 'two ads share a date'
 for x in P:
@@ -44,6 +45,10 @@ ul{list-style:none;margin:0 auto;padding:8px 12px 32px;max-width:760px;display:g
 .c p{display:none;margin:0;color:var(--mut);font-size:13px}
 .c .buy{margin-top:auto;min-height:40px;padding:0 4px;border-radius:10px;font-weight:800;font-size:clamp(11px,2.9vw,14px);white-space:nowrap}
 @media (min-width:640px){ul{gap:16px;padding:12px 20px 40px}.c{padding:12px;gap:10px}.c h2{font-size:15px}.c p{display:block}.c .buy{min-height:46px}}
+.merch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 12px 16px;padding:12px;min-height:56px;border:1px solid rgba(140,196,255,.4);border-radius:14px;color:var(--ink);text-decoration:none}
+.merch b{display:block;font-weight:700;font-size:15px;line-height:1.25}.merch small{display:block;margin-top:2px;color:var(--mut);font-size:13px}.merch i{font-style:normal;color:var(--ice);font-weight:800;font-size:20px}
+.merch:active{transform:scale(.99)}.merch:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (min-width:640px){.merch{margin:0 20px 12px;min-height:48px}.merch span{display:flex;align-items:baseline;gap:12px}.merch small{margin:0}}@media (min-width:760px){.merch{max-width:720px;margin:0 auto 12px}}
 footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-size:12px;text-align:center}
 '''
 li = ''.join(f'''<li class="c" data-d="{x['date']}"><a class="pic" href="{url(x['asin'])}" {REL} tabindex="-1" aria-hidden="true"><img src="/img/{x['slug']}.webp" alt="" loading="lazy"></a><h2>{E(x['link_title_30'])}</h2><p>{E(x['line'])}</p><a class="buy" href="{url(x['asin'])}" {REL} aria-label="Buy {E(x['link_title_30'])} on Amazon">Buy on Amazon</a></li>''' for x in P)
@@ -51,7 +56,7 @@ li = ''.join(f'''<li class="c" data-d="{x['date']}"><a class="pic" href="{url(x[
 first = '''const q=new URLSearchParams(location.search).get('at'),t=q?Date.parse(q+'T18:00:00Z'):Date.now(),u=document.querySelector('ul');
 let c=u.children[0];for(const l of u.children)if(Date.parse(l.dataset.d+'T12:00:00Z')<=t)c=l;u.prepend(c);'''
 FOOT = AD.replace('#ad · ', '').replace('Product image is an AI render', 'Product images are AI renders').replace('photo.', 'photos.')
-open(f'{R}/public/index.html', 'w').write((HEAD % ('Net Worth Clips · Gear from our videos', css)).replace('<head>', '<head><link rel="icon" href="/img/logo.svg">') + f'<header><img src="/img/logo.svg" alt="Net Worth Clips"><h1>GEAR FROM OUR VIDEOS</h1><p>Tap a product to open it on Amazon.</p></header><ul>{li}</ul><footer>{FOOT}</footer><script>{first}</script></body></html>\n')
+open(f'{R}/public/index.html', 'w').write((HEAD % ('Net Worth Clips · Gear from our videos', css)).replace('<head>', '<head><link rel="icon" href="/img/logo.svg">') + f'<header><img src="/img/logo.svg" alt="Net Worth Clips"><h1>GEAR FROM OUR VIDEOS</h1><p>Tap a product to open it on Amazon.</p></header><a class="merch" href="{SHOP}" rel="noopener"><span><b>Net Worth Clips merch</b><small>Tees, hoodies and hats in our own shop</small></span><i aria-hidden="true">→</i></a><ul>{li}</ul><footer>{FOOT}</footer><script>{first}</script></body></html>\n')
 # today's product
 css = '''main{max-width:480px;margin:0 auto;padding:20px 20px 40px;display:grid;gap:18px}
 #im{height:min(38vh,300px);width:auto;max-width:86%;object-fit:contain;justify-self:center;display:block}

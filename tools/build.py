@@ -63,11 +63,13 @@ ul{list-style:none;margin:0 auto;padding:8px 12px 32px;max-width:760px;display:g
 @media (min-width:640px){.merch{margin:0 20px 12px;min-height:48px}.merch span{display:flex;align-items:baseline;gap:12px}.merch small{margin:0}}@media (min-width:760px){.merch{max-width:720px;margin:0 auto 12px}}
 footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-size:12px;text-align:center}
 '''
-li = ''.join(f'''<li class="c" data-d="{x['date']}" data-s="{x['slug']}"><a class="pic" data-p="{x['slug']}" href="{url(x['asin'])}" {REL} tabindex="-1" aria-hidden="true"><img src="/img/{x['slug']}.webp" alt="" loading="lazy"></a><h2>{E(x['link_title_30'])}</h2><p>{E(x['line'])}</p><a class="buy" data-p="{x['slug']}" href="{url(x['asin'])}" {REL} aria-label="Buy {E(x['link_title_30'])} on Amazon">Buy on Amazon</a></li>''' for x in P)
+# a book (kind 'book', 2026-12-31) shows its main title; its tile is our own drawing of the words, never the cover
+name = lambda x: x.get('short') or x['link_title_30']
+li = ''.join(f'''<li class="c" data-d="{x['date']}" data-s="{x['slug']}"><a class="pic" data-p="{x['slug']}" href="{url(x['asin'])}" {REL} tabindex="-1" aria-hidden="true"><img src="/img/{x['slug']}.webp" alt="" loading="lazy"></a><h2>{E(name(x))}</h2><p>{E(x['line'])}</p><a class="buy" data-p="{x['slug']}" href="{url(x['asin'])}" {REL} aria-label="Buy {E(name(x))} on Amazon">Buy on Amazon</a></li>''' for x in P)
 # The Instagram profile links to this page, so the product in today's ad always comes first (same 06:00 CT switch as /now)
 first = '''const q=new URLSearchParams(location.search).get('at'),t=q?Date.parse(q+'T18:00:00Z'):Date.now(),u=document.querySelector('ul');
 let c=u.children[0];for(const l of u.children)if(Date.parse(l.dataset.d+'T12:00:00Z')<=t)c=l;u.prepend(c);document.body.dataset.top=c.dataset.s;'''
-FOOT = AD.replace('#ad · ', '').replace('Product image is an AI render', 'Product images are AI renders').replace('photo.', 'photos.')
+FOOT = AD.replace('#ad · ', '').replace('Product image is an AI render', 'Product images are AI renders').replace('photo.', 'photos.') + ' Book tiles are our own drawings, not the covers.'
 open(f'{R}/public/index.html', 'w').write((HEAD % ('Net Worth Clips · Gear from our videos', css)).replace('<head>', '<head><link rel="icon" href="/img/logo.svg">') + f'<header><img src="/img/logo.svg" alt="Net Worth Clips"><h1>GEAR FROM OUR VIDEOS</h1><p>Tap a product to open it on Amazon.</p></header><a class="merch" data-p="merch" href="{SHOP}" rel="noopener"><span><b>Net Worth Clips merch</b><small>Tees, hoodies and hats in our own shop</small></span><i aria-hidden="true">→</i></a><ul>{li}</ul><footer>{FOOT}</footer><script>{first}</script><script>{COUNTJS}</script></body></html>\n')
 # today's product
 css = '''main{max-width:480px;margin:0 auto;padding:20px 20px 40px;display:grid;gap:18px}
@@ -76,10 +78,11 @@ h1{font-size:19px;font-weight:700;line-height:1.35;margin:0;overflow-wrap:anywhe
 .all{justify-self:center;margin-top:36px;padding:10px;color:var(--mut);font-size:14px}
 '''
 f = P[0]
-rows = json.dumps([[x['date'], x['slug'], x['asin'], x['title'], x['link_title_30']] for x in P], ensure_ascii=False).replace('<', '\\u003c')
+rows = json.dumps([[x['date'], x['slug'], x['asin'], x['title'], x['link_title_30'], x.get('kind') == 'book'] for x in P], ensure_ascii=False).replace('<', '\\u003c')
 js = '''const P=%s,q=new URLSearchParams(location.search).get('at'),t=q?Date.parse(q+'T18:00:00Z'):Date.now();
 let c=P[0];for(const p of P)if(Date.parse(p[0]+'T12:00:00Z')<=t)c=p;
-document.getElementById('im').src='/img/'+c[1]+'.webp';document.getElementById('im').alt=c[4]+' (AI render)';
+document.getElementById('im').src='/img/'+c[1]+'.webp';document.getElementById('im').alt=c[4]+(c[5]?' (our drawing of the title)':' (AI render)');
+if(c[5])document.querySelector('.ad').textContent='#ad · As an Amazon Associate we earn from qualifying purchases.';
 document.getElementById('ti').textContent=c[3];document.getElementById('go').href='https://www.amazon.com/dp/'+c[2]+'?tag=%s';
 document.getElementById('go').dataset.p=document.body.dataset.top=c[1];''' % (rows, TAG)
 os.makedirs(f'{R}/public/now', exist_ok=True)

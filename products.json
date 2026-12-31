@@ -18,7 +18,7 @@
  {
   "slug": "pa05",
   "asin": "B09GK8LBWS",
-  "date": "2027-01-06",
+  "date": "2027-01-11",
   "title": "CalDigit TS4 Thunderbolt 4 Dock - 18 Port 230W PSU",
   "link_title_30": "CalDigit TS4 Thunderbolt 4",
   "line": "One cable to a laptop, 18 ports on the desk"
@@ -50,7 +50,7 @@
  {
   "slug": "pa09",
   "asin": "B0F66NH2ZX",
-  "date": "2027-01-02",
+  "date": "2027-01-03",
   "title": "Anker Prime Power Bank, 20,100mAh 3-Port Portable Charger",
   "link_title_30": "Anker Prime Power Bank",
   "line": "Power bank that can charge a laptop"
@@ -58,7 +58,7 @@
  {
   "slug": "pa10",
   "asin": "B09738CV2G",
-  "date": "2027-01-03",
+  "date": "2027-01-05",
   "title": "Elgato Stream Deck MK.2 Studio Controller, 15 Macro Keys",
   "link_title_30": "Elgato Stream Deck MK.2",
   "line": "15 shortcut keys for Windows and macOS"
@@ -66,7 +66,7 @@
  {
   "slug": "pa02",
   "asin": "B0DHJ7VBJ4",
-  "date": "2027-01-04",
+  "date": "2027-01-07",
   "title": "Samsung 49-Inch Odyssey G9 (G95SD) Series QD-OLED G-Sync Compatible Curved Gaming Monitor, 240Hz, 0.03ms, Dual QHD, Glare Free, FreeSync Premium Pro, Ergonomic Stand,LS49DG956SNXGO,2024, 3 Yr Warranty",
   "link_title_30": "Samsung 49-Inch Odyssey G9",
   "line": "One curved 49-inch screen in place of two monitors"
@@ -74,9 +74,75 @@
  {
   "slug": "pa03",
   "asin": "B08GRY1W93",
-  "date": "2027-01-05",
+  "date": "2027-01-09",
   "title": "APC UPS BR1500MS2 Pure Sine Wave UPS Battery Backup & Surge Protector",
   "link_title_30": "APC UPS BR1500MS2",
   "line": "Battery backup so a power cut doesn't drop your desk"
+ },
+ {
+  "slug": "sb01",
+  "asin": "0063497476",
+  "date": "2027-01-02",
+  "title": "The Intelligent Investor Third Edition",
+  "link_title_30": "The Intelligent Investor",
+  "line": "Graham's own book, with notes by Jason Zweig",
+  "kind": "book",
+  "author": "Benjamin Graham",
+  "short": "The Intelligent Investor"
+ },
+ {
+  "slug": "sb02",
+  "asin": "0231153686",
+  "date": "2027-01-04",
+  "title": "The Most Important Thing: Uncommon Sense for the Thoughtful Investor",
+  "link_title_30": "The Most Important Thing",
+  "line": "Howard Marks on risk, in his own words",
+  "kind": "book",
+  "author": "Howard Marks",
+  "short": "The Most Important Thing"
+ },
+ {
+  "slug": "sb03",
+  "asin": "0751563390",
+  "date": "2027-01-06",
+  "title": "Rogue Trader: The Original Story of the Banker Who Broke the System",
+  "link_title_30": "Rogue Trader",
+  "line": "Nick Leeson's own account of Barings",
+  "kind": "book",
+  "author": "Nick Leeson",
+  "short": "Rogue Trader"
+ },
+ {
+  "slug": "sb04",
+  "asin": "0446672815",
+  "date": "2027-01-08",
+  "title": "Martin Zweig's Winning on Wall Street",
+  "link_title_30": "Martin Zweig's Winning on Wall",
+  "line": "Martin Zweig's own book",
+  "kind": "book",
+  "author": "Martin Zweig",
+  "short": "Winning on Wall Street"
+ },
+ {
+  "slug": "sb05",
+  "asin": "1119404509",
+  "date": "2027-01-10",
+  "title": "The Little Book of Common Sense Investing",
+  "link_title_30": "The Little Book of Common",
+  "line": "By the man who started Vanguard",
+  "kind": "book",
+  "author": "John C. Bogle",
+  "short": "The Little Book of Common Sense Investing"
+ },
+ {
+  "slug": "sb06",
+  "asin": "0857197681",
+  "date": "2027-01-12",
+  "title": "The Psychology of Money: Timeless lessons on wealth, greed, and happiness",
+  "link_title_30": "The Psychology of Money",
+  "line": "Opens with the janitor who left $8 million",
+  "kind": "book",
+  "author": "Morgan Housel",
+  "short": "The Psychology of Money"
  }
 ]

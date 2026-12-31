@@ -8,6 +8,7 @@ import json, html, os, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAG = 'networthclips-20'
 SHOP = 'https://networth-clips-hq-shop.fourthwall.com/'  # our own merch shop (Fourthwall), opened 2026-12-28; not an Amazon link
+TV = 'https://www.tradingview.com/pricing/?aff_id=1174606'  # TradingView partner link (approved 2026-11-13)
 COUNT = 'https://hook.us2.make.com/ts9h1r0kvjco4w28o4uf3jx4rlj8r034'  # Make scenario 7673847 -> store 241332 (2026-12-31)
 P = sorted(json.load(open(f'{R}/products.json')), key=lambda x: x['date'])
 assert len({x['date'] for x in P}) == len(P), 'two ads share a date'
@@ -70,7 +71,7 @@ li = ''.join(f'''<li class="c" data-d="{x['date']}" data-s="{x['slug']}"><a clas
 first = '''const q=new URLSearchParams(location.search).get('at'),t=q?Date.parse(q+'T18:00:00Z'):Date.now(),u=document.querySelector('ul');
 let c=u.children[0];for(const l of u.children)if(Date.parse(l.dataset.d+'T12:00:00Z')<=t)c=l;u.prepend(c);document.body.dataset.top=c.dataset.s;'''
 FOOT = AD.replace('#ad · ', '').replace('Product image is an AI render', 'Product images are AI renders').replace('photo.', 'photos.') + ' Book tiles are our own drawings, not the covers.'
-open(f'{R}/public/index.html', 'w').write((HEAD % ('Net Worth Clips · Gear from our videos', css)).replace('<head>', '<head><link rel="icon" href="/img/logo.svg">') + f'<header><img src="/img/logo.svg" alt="Net Worth Clips"><h1>GEAR FROM OUR VIDEOS</h1><p>Tap a product to open it on Amazon.</p></header><a class="merch" data-p="merch" href="{SHOP}" rel="noopener"><span><b>Net Worth Clips merch</b><small>Tees, hoodies and hats in our own shop</small></span><i aria-hidden="true">→</i></a><ul>{li}</ul><footer>{FOOT}</footer><script>{first}</script><script>{COUNTJS}</script></body></html>\n')
+open(f'{R}/public/index.html', 'w').write((HEAD % ('Net Worth Clips · Gear from our videos', css)).replace('<head>', '<head><link rel="icon" href="/img/logo.svg">') + f'<header><img src="/img/logo.svg" alt="Net Worth Clips"><h1>GEAR FROM OUR VIDEOS</h1><p>Tap a product to open it on Amazon.</p></header><a class="merch" data-p="merch" href="{SHOP}" rel="noopener"><span><b>Net Worth Clips merch</b><small>Tees, hoodies and hats in our own shop</small></span><i aria-hidden="true">→</i></a><a class="merch" data-p="tv" href="{TV}" {REL}><span><b>TradingView</b><small>Charts and stock screeners. Partner link, we earn if you subscribe</small></span><i aria-hidden="true">→</i></a><ul>{li}</ul><footer>{FOOT}</footer><script>{first}</script><script>{COUNTJS}</script></body></html>\n')
 # today's product
 css = '''main{max-width:480px;margin:0 auto;padding:20px 20px 40px;display:grid;gap:18px}
 #im{height:min(38vh,300px);width:auto;max-width:86%;object-fit:contain;justify-self:center;display:block}

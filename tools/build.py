@@ -8,6 +8,7 @@ import json, html, os, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAG = 'networthclips-20'
 SHOP = 'https://networth-clips-hq-shop.fourthwall.com/'  # our own merch shop (Fourthwall), opened 2026-12-28; not an Amazon link
+COUNT = 'https://hook.us2.make.com/ts9h1r0kvjco4w28o4uf3jx4rlj8r034'  # Make scenario 7673847 -> store 241332 (2026-12-31)
 P = sorted(json.load(open(f'{R}/products.json')), key=lambda x: x['date'])
 assert len({x['date'] for x in P}) == len(P), 'two ads share a date'
 for x in P:
@@ -32,6 +33,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 AD = '#ad · As an Amazon Associate we earn from qualifying purchases. Product image is an AI render made from the maker\'s photo.'
 BTN = 'Buy on Amazon <span aria-hidden="true">→</span>'
 REL = 'rel="sponsored nofollow noopener"'
+# Click counter (2026-12-31). Sends four labels: view or click, product, where the visitor came from, page. No cookie, no
+# address, no device. The Buy links stay plain links straight to Amazon: the count goes out beside the tap, never in front of it.
+# Not counted: ?at= previews, automated browsers, and any browser that opened the page once with ?me=1.
+COUNTJS = '''(()=>{const Q=new URLSearchParams(location.search),L=localStorage,S=sessionStorage;let me=0,n=0;
+try{if(Q.has('me'))L.setItem('nwc_me','1');me=L.getItem('nwc_me')}catch(e){}
+if(me||Q.has('at')||navigator.webdriver||location.hostname!=='networthclips-links.onrender.com')return;
+const a=navigator.userAgent+' '+document.referrer,src=/instagram/i.test(a)?'ig':/youtube|youtu\\.be/i.test(a)?'yt':/tiktok|musical_ly|bytedance/i.test(a)?'tt':/pinterest/i.test(a)?'pin':document.referrer?'web':'direct',g=location.pathname;
+const send=(k,p)=>{const u='%s?k='+k+'&p='+encodeURIComponent(p)+'&s='+src+'&g='+encodeURIComponent(g);try{navigator.sendBeacon(u)||fetch(u,{method:'POST',mode:'no-cors',keepalive:true})}catch(e){}};
+let seen=0;try{seen=S.getItem('v'+g);S.setItem('v'+g,'1')}catch(e){}
+if(!seen)send('view',document.body.dataset.top||'none');
+document.addEventListener('click',e=>{const l=e.target.closest('a[data-p]');if(l&&n++<10)send('click',l.dataset.p)},true)})();''' % COUNT
 # all products (DROOSY 2026-12-26: 3 in a row, smaller images, logo, all-caps title, no disclosure line at the top; the statement stays in the footer because Amazon wants it on the site)
 css = '''header{text-align:center;padding:32px 16px 20px}
 header img{width:clamp(150px,42vw,200px);height:auto;aspect-ratio:1/1;display:block;margin:0 auto 18px}
@@ -51,12 +63,12 @@ ul{list-style:none;margin:0 auto;padding:8px 12px 32px;max-width:760px;display:g
 @media (min-width:640px){.merch{margin:0 20px 12px;min-height:48px}.merch span{display:flex;align-items:baseline;gap:12px}.merch small{margin:0}}@media (min-width:760px){.merch{max-width:720px;margin:0 auto 12px}}
 footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-size:12px;text-align:center}
 '''
-li = ''.join(f'''<li class="c" data-d="{x['date']}"><a class="pic" href="{url(x['asin'])}" {REL} tabindex="-1" aria-hidden="true"><img src="/img/{x['slug']}.webp" alt="" loading="lazy"></a><h2>{E(x['link_title_30'])}</h2><p>{E(x['line'])}</p><a class="buy" href="{url(x['asin'])}" {REL} aria-label="Buy {E(x['link_title_30'])} on Amazon">Buy on Amazon</a></li>''' for x in P)
+li = ''.join(f'''<li class="c" data-d="{x['date']}" data-s="{x['slug']}"><a class="pic" data-p="{x['slug']}" href="{url(x['asin'])}" {REL} tabindex="-1" aria-hidden="true"><img src="/img/{x['slug']}.webp" alt="" loading="lazy"></a><h2>{E(x['link_title_30'])}</h2><p>{E(x['line'])}</p><a class="buy" data-p="{x['slug']}" href="{url(x['asin'])}" {REL} aria-label="Buy {E(x['link_title_30'])} on Amazon">Buy on Amazon</a></li>''' for x in P)
 # The Instagram profile links to this page, so the product in today's ad always comes first (same 06:00 CT switch as /now)
 first = '''const q=new URLSearchParams(location.search).get('at'),t=q?Date.parse(q+'T18:00:00Z'):Date.now(),u=document.querySelector('ul');
-let c=u.children[0];for(const l of u.children)if(Date.parse(l.dataset.d+'T12:00:00Z')<=t)c=l;u.prepend(c);'''
+let c=u.children[0];for(const l of u.children)if(Date.parse(l.dataset.d+'T12:00:00Z')<=t)c=l;u.prepend(c);document.body.dataset.top=c.dataset.s;'''
 FOOT = AD.replace('#ad · ', '').replace('Product image is an AI render', 'Product images are AI renders').replace('photo.', 'photos.')
-open(f'{R}/public/index.html', 'w').write((HEAD % ('Net Worth Clips · Gear from our videos', css)).replace('<head>', '<head><link rel="icon" href="/img/logo.svg">') + f'<header><img src="/img/logo.svg" alt="Net Worth Clips"><h1>GEAR FROM OUR VIDEOS</h1><p>Tap a product to open it on Amazon.</p></header><a class="merch" href="{SHOP}" rel="noopener"><span><b>Net Worth Clips merch</b><small>Tees, hoodies and hats in our own shop</small></span><i aria-hidden="true">→</i></a><ul>{li}</ul><footer>{FOOT}</footer><script>{first}</script></body></html>\n')
+open(f'{R}/public/index.html', 'w').write((HEAD % ('Net Worth Clips · Gear from our videos', css)).replace('<head>', '<head><link rel="icon" href="/img/logo.svg">') + f'<header><img src="/img/logo.svg" alt="Net Worth Clips"><h1>GEAR FROM OUR VIDEOS</h1><p>Tap a product to open it on Amazon.</p></header><a class="merch" data-p="merch" href="{SHOP}" rel="noopener"><span><b>Net Worth Clips merch</b><small>Tees, hoodies and hats in our own shop</small></span><i aria-hidden="true">→</i></a><ul>{li}</ul><footer>{FOOT}</footer><script>{first}</script><script>{COUNTJS}</script></body></html>\n')
 # today's product
 css = '''main{max-width:480px;margin:0 auto;padding:20px 20px 40px;display:grid;gap:18px}
 #im{height:min(38vh,300px);width:auto;max-width:86%;object-fit:contain;justify-self:center;display:block}
@@ -68,7 +80,8 @@ rows = json.dumps([[x['date'], x['slug'], x['asin'], x['title'], x['link_title_3
 js = '''const P=%s,q=new URLSearchParams(location.search).get('at'),t=q?Date.parse(q+'T18:00:00Z'):Date.now();
 let c=P[0];for(const p of P)if(Date.parse(p[0]+'T12:00:00Z')<=t)c=p;
 document.getElementById('im').src='/img/'+c[1]+'.webp';document.getElementById('im').alt=c[4]+' (AI render)';
-document.getElementById('ti').textContent=c[3];document.getElementById('go').href='https://www.amazon.com/dp/'+c[2]+'?tag=%s';''' % (rows, TAG)
+document.getElementById('ti').textContent=c[3];document.getElementById('go').href='https://www.amazon.com/dp/'+c[2]+'?tag=%s';
+document.getElementById('go').dataset.p=document.body.dataset.top=c[1];''' % (rows, TAG)
 os.makedirs(f'{R}/public/now', exist_ok=True)
-open(f'{R}/public/now/index.html', 'w').write(HEAD % ('Buy on Amazon: the product in our newest video', css) + f'''<main><p class="ad">{AD}</p><img id="im" src="/img/{f['slug']}.webp" alt="{E(f['link_title_30'])} (AI render)"><h1 id="ti">{E(f['title'])}</h1><a class="buy" id="go" href="{url(f['asin'])}" {REL}>{BTN}</a><a class="all" href="/">All products from our videos</a></main><script>{js}</script></body></html>\n''')
+open(f'{R}/public/now/index.html', 'w').write(HEAD % ('Buy on Amazon: the product in our newest video', css) + f'''<main><p class="ad">{AD}</p><img id="im" src="/img/{f['slug']}.webp" alt="{E(f['link_title_30'])} (AI render)"><h1 id="ti">{E(f['title'])}</h1><a class="buy" id="go" href="{url(f['asin'])}" {REL}>{BTN}</a><a class="all" href="/">All products from our videos</a></main><script>{js}</script><script>{COUNTJS}</script></body></html>\n''')
 print('built', len(P), 'products')
